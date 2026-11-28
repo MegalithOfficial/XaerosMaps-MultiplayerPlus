@@ -5,6 +5,7 @@ import java.util.UUID
 import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.client.gui.components.Button
 import net.minecraft.client.gui.components.EditBox
+import net.minecraft.client.gui.components.Tooltip
 import net.minecraft.client.gui.screens.ConfirmScreen
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.network.chat.Component
@@ -59,12 +60,18 @@ internal class WaypointScreen : Screen(Component.literal("XMMP Waypoints")) {
                     .active = wasSynced && !wasBusy
             } else {
                 val entry = publicEntries[index]
-                val label = "${entry.ownerName} · ${entry.marker.label}  ${entry.marker.coordinates()}"
                 val owner = player.uuid == entry.owner
-                button(label, left, y, contentWidth - 64) {
+                val suffix = entry.ownerSuffix(player.uuid)
+                val rowWidth = contentWidth - 64
+                val nameWidth = (rowWidth - 8 - font.width(suffix)).coerceAtLeast(0)
+                val name = font.plainSubstrByWidth(entry.marker.label, nameWidth)
+                val coordinates = entry.marker.coordinates()
+                val row = button("$name$suffix  $coordinates", left, y, rowWidth) {
                     if (owner) openEditor(entry.marker, shared = entry)
                     else selected = entry.id
-                }.active = !owner || !wasBusy
+                }
+                row.tooltip = Tooltip.create(Component.literal("${entry.marker.label}$suffix  $coordinates"))
+                row.active = !owner || !wasBusy
                 if (owner) {
                     button("Edit", actionX, y, 60) { openEditor(entry.marker, shared = entry) }.active = !wasBusy
                 } else {

@@ -59,7 +59,7 @@ Player setup (host included):
 
 Run `/xmmp-waypoints` or bind **XMMP Waypoints** in Controls. New waypoints created in this screen default to **Public** when the server supports waypoint sync. Choose **Private** before saving to keep one in the active Xaero waypoint set on your device.
 
-Public waypoint labels show their owner. Only the owner can edit, delete, or move a public waypoint back to their Private set. Use **Hide** and **Show** to change which other players' waypoints you see. Visibility preferences are saved per player and world on your device.
+Public waypoint labels show **(Yours)** to their owner and the owner’s name to other players. Only the owner can edit, delete, or move a public waypoint back to their Private set. Use **Hide** and **Show** to change which other players' waypoints you see. Visibility preferences are saved per player and world on your device.
 
 Use **Show Private** to publish a waypoint from the active Xaero set. **Share Set** copies up to 32 eligible waypoints from that set after confirmation. Only regular waypoints with Y coordinates are eligible. Existing Xaero data stays local until you choose what to share.
 

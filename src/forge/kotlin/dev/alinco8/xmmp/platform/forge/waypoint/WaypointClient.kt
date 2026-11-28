@@ -62,7 +62,8 @@ internal object WaypointClient {
         if (event.phase != TickEvent.Phase.END) return
         ticks++
         val mc = Minecraft.getInstance()
-        val current = mc.player?.let { mc.connection?.connection }
+        val player = mc.player
+        val current = player?.let { mc.connection?.connection }
         if (current !== connection) {
             xaero.clear()
             connection = current
@@ -93,7 +94,7 @@ internal object WaypointClient {
             pending = null
             status = "The server did not confirm the change. Check the list before retrying."
         }
-        if (synced && (redraw || xaero.changedWorld()) && xaero.render(entries, hidden)) redraw = false
+        if (synced && (redraw || xaero.changedWorld()) && xaero.render(entries, hidden, player.uuid)) redraw = false
     }
 
     fun receive(source: Connection, snapshot: WaypointNetwork.Snapshot) {

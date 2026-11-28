@@ -25,7 +25,9 @@ internal class WaypointStore private constructor(private val file: Path, val wor
         }
     }
 
-    data class Entry(val id: UUID, val owner: UUID, val ownerName: String, val revision: Long, val marker: Marker)
+    data class Entry(val id: UUID, val owner: UUID, val ownerName: String, val revision: Long, val marker: Marker) {
+        fun ownerSuffix(viewer: UUID) = if (owner == viewer) " (Yours)" else " ($ownerName)"
+    }
 
     enum class Result { OK, MISSING, NOT_OWNER, STALE, FULL, INVALID, SAVE_FAILED }
 

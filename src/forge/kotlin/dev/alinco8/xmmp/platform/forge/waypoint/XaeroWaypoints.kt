@@ -32,7 +32,7 @@ internal class XaeroWaypoints {
         val marker: WaypointStore.Marker,
     )
 
-    fun render(entries: List<WaypointStore.Entry>, hidden: Set<UUID>): Boolean {
+    fun render(entries: List<WaypointStore.Entry>, hidden: Set<UUID>, viewer: UUID): Boolean {
         val session = session
         val root = session?.worldManager?.autoRootContainer
         clear()
@@ -46,7 +46,8 @@ internal class XaeroWaypoints {
             val path = root.path.resolve(session.dimensionHelper.getDimensionDirectoryName(dimension))
             val container = root.addSubContainer(path)
             val markers = container.thirdPartyWaypointManager.get(origin)
-            markers.add(entry.id.toString(), entry.marker.waypoint("${entry.marker.label} (${entry.ownerName})"))
+            val label = entry.marker.label + entry.ownerSuffix(viewer)
+            markers.add(entry.id.toString(), entry.marker.waypoint(label))
         }
         refreshWorldMap()
         return true
