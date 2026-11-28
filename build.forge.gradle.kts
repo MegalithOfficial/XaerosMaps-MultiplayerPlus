@@ -18,6 +18,10 @@ plugins {
 val minecraft = extra["minecraft"] as String
 val loader = extra["loader"] as String
 
+kotlin.sourceSets.named("main") {
+    kotlin.srcDir(rootProject.file("src/forge/kotlin"))
+}
+
 val shade = configurations.create("shade") {
     isTransitive = false
 }

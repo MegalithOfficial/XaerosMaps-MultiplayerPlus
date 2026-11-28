@@ -4,17 +4,24 @@
 import dev.alinco8.xmmp.client.XMMPClient
 import dev.alinco8.xmmp.common.ClientEvents
 import dev.alinco8.xmmp.config.ConfigScreen
+import dev.alinco8.xmmp.platform.forge.waypoint.WaypointClient
 import net.minecraft.client.player.LocalPlayer
 import net.minecraftforge.client.ConfigScreenHandler
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent
+import net.minecraftforge.client.event.RegisterKeyMappingsEvent
 import net.minecraftforge.common.MinecraftForge
 import net.minecraftforge.event.TickEvent
 import thedarkcolour.kotlinforforge.forge.LOADING_CONTEXT
+import thedarkcolour.kotlinforforge.forge.MOD_BUS
 
 class ForgeEntrypointClient : ClientEvents {
 
     init {
         XMMPClient.onInitializeClient(this)
+        WaypointClient.initialize()
+        MOD_BUS.addListener<RegisterKeyMappingsEvent> {
+            WaypointClient.registerKey(it)
+        }
 
         LOADING_CONTEXT.container.registerExtensionPoint(
             ConfigScreenHandler.ConfigScreenFactory::class.java, {

@@ -55,6 +55,16 @@ Player setup (host included):
    server's IP and port (this won't show up until you've joined a world)
 3. Rejoin the world
 
+### Shared waypoints on Forge 1.20.1
+
+Run `/xmmp-waypoints` or bind **XMMP Waypoints** in Controls. New waypoints created in this screen default to **Public** when the server supports waypoint sync. Choose **Private** before saving to keep one in the active Xaero waypoint set on your device.
+
+Public waypoint labels show their owner. Only the owner can edit, delete, or move a public waypoint back to their Private set. Use **Hide** and **Show** to change which other players' waypoints you see. Visibility preferences are saved per player and world on your device.
+
+Use **Show Private** to publish a waypoint from the active Xaero set. **Share Set** copies up to 32 eligible waypoints from that set after confirmation. Only regular waypoints with Y coordinates are eligible. Existing Xaero data stays local until you choose what to share.
+
+The server stores Public waypoints in the save's `xmmp/waypoints.dat`. Host and guests need the waypoint-enabled Forge build and Xaero's Minimap to use the feature. A dedicated server does not require Xaero's Minimap or Essential to store shared waypoints.
+
 ### Planned
 
 - Make the Xaero's World Map / Minimap features that require a server work with standalone / plugin

@@ -5,6 +5,7 @@ import dev.alinco8.xmmp.XMMP
 import dev.alinco8.xmmp.client.network.ClientPacketHandlers
 import dev.alinco8.xmmp.common.ServerEvents
 import dev.alinco8.xmmp.network.FramePacket
+import dev.alinco8.xmmp.platform.forge.waypoint.WaypointNetwork
 import dev.alinco8.xmmp.server.XMMPServer
 import io.netty.buffer.Unpooled
 import net.minecraft.server.MinecraftServer
@@ -56,6 +57,7 @@ class ForgeEntrypoint : ServerEvents {
             }
         }
 
+        WaypointNetwork.initialize()
         XMMP.onInitialize()
         XMMPServer.onInitializeServer(this)
 

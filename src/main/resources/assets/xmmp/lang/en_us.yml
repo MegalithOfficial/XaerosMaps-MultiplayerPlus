@@ -20,3 +20,6 @@ xmmp:
           serverAddress:
             name: "Server Address"
             description: "The address of the server to connect to (host:port)"
+
+key.xmmp.waypoints: XMMP Waypoints
+key.categories.xmmp: "Xaero's Maps: Multiplayer+"
